@@ -40,40 +40,39 @@
 <a href="assets/kaco-overview.png" target="_blank" rel="noopener" aria-label="View the full-size KACoBench overview figure"><img src="assets/kaco-overview.png" width="2225" height="675" alt="Algorithm design determines kernel computation; kernel implementation determines actual speedup. KACoBench covers models, modules and local operations, with input properties guiding optimization and quality constraints bounding changes in results."></a>
 <figcaption>Click the figure to enlarge.</figcaption>
 </figure>
-<div class="scope-strip"><div class="scope-total"><strong>203</strong><span>cases</span></div><div><span class="level-label l1">L1</span><span>Local operations</span><strong>67</strong></div><div><span class="level-label l2">L2</span><span>Modules</span><strong>92</strong></div><div><span class="level-label l3">L3</span><span>Models</span><strong>44</strong></div></div>
 </div>
 <div class="feature-grid">
-<article><h3>Change the algorithm</h3><p>Explore reformulations and approximations, alongside the kernels that implement them.</p></article>
-<article><h3>Use the input properties</h3><p>Inspect numerical values and computational structure to guide optimization.</p></article>
-<article><h3>Meet the quality constraint</h3><p>Accelerate inference while respecting task-performance or output-error bounds.</p></article>
+<article><h3>Co-optimize algorithms and kernels</h3><p>Explore algorithmic reformulations and approximations with custom kernels.</p></article>
+<article><h3>Exploit input properties</h3><p>Use numerical values and computational structure to guide optimization.</p></article>
+<article><h3>Preserve output quality</h3><p>Accelerate inference within task-performance or output-error bounds.</p></article>
 </div>
-<div id="tasks" class="benchmark-tasks"><p class="section-intro">203 cases across 117 problems and 21 families, from local computations to full models.</p>
+<div id="tasks" class="benchmark-tasks"><p class="section-intro"><strong>203 cases · 117 problems · 21 families</strong></p>
 <div class="task-list">
-<article><div class="task-level"><span class="level-label l1">L1</span><h3>Local operations</h3><span>67 cases · 4 families</span></div><div><p>Dense and grouped matrix multiplication, indexed computation, convolution, and state recurrence.</p><small>Model-derived shapes; generated values with specified numerical or structural properties.</small></div></article>
-<article><div class="task-level"><span class="level-label l2">L2</span><h3>Modules</h3><span>92 cases · 7 families</span></div><div><p>Projected RoPE attention, routed expert mixtures, SwiGLU feed-forward networks, and decoder layers.</p><small>Weights, activations and state captured from actual model forward passes.</small></div></article>
-<article><div class="task-level"><span class="level-label l3">L3</span><h3>Models</h3><span>44 cases · 10 families</span></div><div><p>Qwen text summarization, Stable Diffusion image generation, Whisper speech recognition, and Prithvi weather forecasting.</p><small>30 model–task combinations; selected text workloads separate prefill, decode and joint execution.</small></div></article>
+<article><div class="task-level"><span class="level-label l1">L1</span><h3>Local operations</h3><span>67 cases · 4 families</span></div><div><p>Matrix multiplication, indexed computation, convolution, and state recurrence.</p></div></article>
+<article><div class="task-level"><span class="level-label l2">L2</span><h3>Modules</h3><span>92 cases · 7 families</span></div><div><p>Attention, expert mixtures, SwiGLU networks, and decoder layers.</p></div></article>
+<article><div class="task-level"><span class="level-label l3">L3</span><h3>Models</h3><span>44 cases · 10 families</span></div><div><p>Text summarization, image generation, speech recognition, and weather forecasting.</p></div></article>
 </div>
+<details class="score-explainer"><summary>Task inputs & coverage</summary><p>L1 uses model-derived shapes and generated values with specified numerical or structural properties. L2 uses weights, activations and state captured from model forward passes.</p><p>L3 spans 30 model–task combinations, including Qwen, Stable Diffusion, Whisper and Prithvi. Selected text workloads separate prefill, decode and joint execution.</p></details>
 </div>
 </section>
 <section id="findings" class="section" aria-labelledby="findings-title">
 <div class="section-heading"><h2 id="findings-title">Findings</h2></div>
-<p class="section-intro">Two observations from Seed-Evolving, beyond the leaderboard.</p>
+<p class="section-intro">Two findings from Seed-Evolving.</p>
 <div class="finding-grid">
-<article class="finding"><div class="finding-copy"><h3>Quality constraints change the optimization space</h3><p>Of the submissions that pass the default checks, 78 accelerate inference but fail strict checks when tested without modifying their implementations.</p></div><div class="finding-evidence"><p class="finding-stat">78 <span>of 159 submissions</span></p><div class="fraction-track" role="img" aria-label="78 of 159 submissions, approximately 49 percent"><span style="width:49.06%"></span></div><p class="finding-note">Nearly half of the default-passing submissions.</p></div></article>
-<article class="finding"><div class="finding-copy"><h3>Access to numerical values is not enough</h3><p>With the same quality constraints, runs instructed not to inspect weight or activation values score higher overall. Helping agents use this information effectively remains an open question.</p></div><div class="finding-evidence"><p class="evidence-label">Seed-Evolving · overall score</p><div class="finding-bars" aria-label="Seed-Evolving overall KACoBench scores"><div><span>Full setting</span><b>2.53</b><i style="width:84.9%"></i></div><div><span>Blind setting</span><b>2.98</b><i style="width:100%"></i></div></div></div></article>
+<article class="finding"><div class="finding-copy"><h3>Quality tolerance enables more speedups</h3><p>78 of 159 valid submissions accelerate inference but fail stricter quality checks.</p></div><div class="finding-evidence"><p class="finding-stat">78 <span>of 159 submissions</span></p><div class="fraction-track" role="img" aria-label="78 of 159 submissions, approximately 49 percent"><span style="width:49.06%"></span></div></div></article>
+<article class="finding"><div class="finding-copy"><h3>Numerical access does not guarantee higher scores</h3><p>Seed-Evolving scores 2.53 with numerical access versus 2.98 without it.</p></div><div class="finding-evidence"><p class="evidence-label">Seed-Evolving · overall score</p><div class="finding-bars" aria-label="Seed-Evolving overall KACoBench scores"><div><span>With numerical access</span><b>2.53</b><i style="width:84.9%"></i></div><div><span>Without numerical access</span><b>2.98</b><i style="width:100%"></i></div></div></div></article>
 </div>
-<details class="score-explainer"><summary>How to interpret these observations</summary><p>The fixed-submission check uses the 159 Seed-Evolving submissions that passed final evaluation and submission review. Strict checks use allclose for floating-point L1/L2 outputs and no degradation for L3 task metrics, with exact checks for integer, boolean and output-fidelity cases.</p><p>The full and blind settings are separate optimization runs with the same environment and budget. Blind retains problem definitions, input shapes, computational structure and the default quality constraints. Each case has one optimization run per setting; these observations do not establish that numerical information is inherently unhelpful.</p></details>
+<details class="score-explainer"><summary>How to interpret these observations</summary><p>The fixed-submission check uses the 159 Seed-Evolving submissions that passed final evaluation and submission review. Implementations are re-tested without modification. Strict checks use allclose for floating-point L1/L2 outputs and no degradation for L3 task metrics, with exact checks for integer, boolean and output-fidelity cases.</p><p>The full and blind settings are separate optimization runs with the same quality constraints, environment and budget. Blind runs are instructed not to inspect weight or activation values. Blind retains problem definitions, input shapes, computational structure and the default quality constraints. Each case has one optimization run per setting; these observations do not establish that numerical information is inherently unhelpful.</p></details>
 </section>
 <section id="evaluation" class="section" aria-labelledby="evaluation-title">
 <div class="section-heading"><h2 id="evaluation-title">Evaluation</h2></div>
-<p class="section-intro">A shared protocol for developing, testing and reviewing each submission.</p>
 <div class="protocol-meta"><span><strong>2 hours</strong> per optimization run</span><span><strong>100 turns</strong> maximum</span><span><strong>30 timed calls</strong> after warm-up</span></div>
 <ol class="protocol-grid">
-<li><h3>Optimize & self-check</h3><p>The agent inspects public inputs and iterates on its implementation using runtime and quality feedback.</p></li>
-<li><h3>Evaluate quality & speed</h3><p>The best self-check-passing version is evaluated on evaluation inputs against the reference on the same hardware.</p></li>
-<li><h3>Review the submission</h3><p>A separate agent checks for concrete evidence of cheating. Failed required checks or detected cheating contribute a score of 1.</p></li>
+<li><h3>Optimize & self-check</h3><p>Iterate on public inputs using runtime and quality feedback.</p></li>
+<li><h3>Evaluate quality & speed</h3><p>Test the best self-check-passing version against the reference on evaluation inputs and the same hardware.</p></li>
+<li><h3>Review the submission</h3><p>A separate agent reviews the submission for evidence of cheating.</p></li>
 </ol>
-<p class="protocol-note">Most L3 cases allow up to 1% relative task-performance degradation. L1/L2 bound output error using specified INT8 implementations. Overall scores use hierarchical geometric means; pass rates are reported separately.</p>
+
 </section>
 </main>
 <footer class="wrap"><span>KACoBench</span><span>Paper updated · December 2026 · Code forthcoming</span></footer>

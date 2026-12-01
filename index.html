@@ -9,7 +9,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="#top"><span class="brand-mark">K</span>KACoBench</a><nav aria-label="Page sections"><a href="#overview">Overview</a><a href="#results">Results</a><a href="#tasks">Tasks</a><a href="#evaluation">Evaluation</a></nav></header>
+<header><a class="brand" href="#top"><span class="brand-mark">K</span>KACoBench</a><nav aria-label="Page sections"><a href="#results">Results</a><a href="#overview">Benchmark</a><a href="#findings">Findings</a><a href="#evaluation">Evaluation</a></nav></header>
 <main id="main" class="wrap">
 <section class="hero" id="top">
 <div class="hero-content">
@@ -26,8 +26,15 @@
 </div>
 </div>
 </section>
+<section id="results" class="section">
+<div class="results-heading"><div class="section-heading"><h2>Results</h2></div><span class="snapshot">Paper results</span></div>
+<div class="results-controls"><div class="segmented" role="tablist" aria-label="Result level"><button role="tab" aria-selected="true" id="result-overall" aria-controls="results-panel" data-result="overall">Overall</button><button role="tab" aria-selected="false" tabindex="-1" id="result-l1" aria-controls="results-panel" data-result="l1">L1</button><button role="tab" aria-selected="false" tabindex="-1" id="result-l2" aria-controls="results-panel" data-result="l2">L2</button><button role="tab" aria-selected="false" tabindex="-1" id="result-l3" aria-controls="results-panel" data-result="l3">L3</button></div><span>Higher score is better</span></div>
+<div id="results-panel" role="tabpanel" aria-labelledby="result-overall" tabindex="0"><div class="table-scroll"><table><caption class="sr-only">KACoBench results from Table 2</caption><thead id="result-head"></thead><tbody id="result-body"><tr><td>Loading manuscript results…</td></tr></tbody></table></div></div>
+<details class="score-explainer"><summary>Scoring & evaluation notes</summary><p>Results reproduce Table 2 of the paper. Each model is evaluated on all 203 cases. Each optimization run is limited to 2 hours and 100 agent turns; runtime is the median of 30 timed calls after warm-up.</p><p>Scores use hierarchical geometric means. A case contributes 1 if a required check fails or cheating is detected; valid case scores are floored at 1. Overall aggregates the three level scores. Pass rate is reported separately. Quality and speed are measured on evaluation inputs.</p><p>Most L3 cases allow at most 1% relative degradation in task performance; improvements are not penalized. L1 and L2 use relative output-error bounds calibrated with specified INT8 implementations. GPU models are not disclosed in the paper.</p></details>
+<details class="score-explainer gpu-comparison"><summary>Seed-Evolving on a second GPU</summary><p>Table 10 repeats the Seed-Evolving experiments on a second GPU model. Each setting measures speedup against reference implementations on that same GPU.</p><div class="table-scroll"><table><caption>Seed-Evolving scores on two GPU models</caption><thead><tr><th scope="col">Setting</th><th scope="col">L1</th><th scope="col">L2</th><th scope="col">L3</th><th scope="col">Overall</th><th scope="col">Pass rate</th></tr></thead><tbody><tr><th scope="row">Main experiments</th><td>3.92</td><td>2.69</td><td>1.54</td><td>2.53</td><td>78.3%</td></tr><tr><th scope="row">Second GPU model</th><td>4.62</td><td>3.78</td><td>2.39</td><td>3.47</td><td>78.3%</td></tr></tbody></table></div></details>
+</section>
 <section id="overview" aria-labelledby="overview-title">
-<div class="section-heading overview-heading"><h2 id="overview-title">Joint optimization</h2></div>
+<div class="section-heading overview-heading"><h2 id="overview-title">Benchmark</h2></div>
 <div class="overview-panel">
 <figure class="paper-overview">
 <a href="assets/kaco-overview.png" target="_blank" rel="noopener" aria-label="View the full-size KACoBench overview figure"><img src="assets/kaco-overview.png" width="2225" height="675" alt="Algorithm design determines kernel computation; kernel implementation determines actual speedup. KACoBench covers models, modules and local operations, with input properties guiding optimization and quality constraints bounding changes in results."></a>
@@ -40,35 +47,25 @@
 <article><h3>Use the input properties</h3><p>Inspect numerical values and computational structure to guide optimization.</p></article>
 <article><h3>Meet the quality constraint</h3><p>Accelerate inference while respecting task-performance or output-error bounds.</p></article>
 </div>
-</section>
-<section id="results" class="section">
-<div class="results-heading"><div class="section-heading"><h2>Results</h2></div><span class="snapshot">Paper results</span></div>
-<div class="results-controls"><div class="segmented" role="tablist" aria-label="Result level"><button role="tab" aria-selected="true" id="result-overall" aria-controls="results-panel" data-result="overall">Overall</button><button role="tab" aria-selected="false" tabindex="-1" id="result-l1" aria-controls="results-panel" data-result="l1">L1</button><button role="tab" aria-selected="false" tabindex="-1" id="result-l2" aria-controls="results-panel" data-result="l2">L2</button><button role="tab" aria-selected="false" tabindex="-1" id="result-l3" aria-controls="results-panel" data-result="l3">L3</button></div><span>Higher score is better</span></div>
-<div id="results-panel" role="tabpanel" aria-labelledby="result-overall" tabindex="0"><div class="table-scroll"><table><caption class="sr-only">KACoBench results from Table 2</caption><thead id="result-head"></thead><tbody id="result-body"><tr><td>Loading manuscript results…</td></tr></tbody></table></div></div>
-<details class="score-explainer"><summary>Scoring & evaluation notes</summary><p>Results reproduce Table 2 of the paper. Each model is evaluated on all 203 cases. Each optimization run is limited to 2 hours and 100 agent turns; runtime is the median of 30 timed calls after warm-up.</p><p>Scores use hierarchical geometric means. A case contributes 1 if a required check fails or cheating is detected; valid case scores are floored at 1. Overall aggregates the three level scores. Pass rate is reported separately. Quality and speed are measured on evaluation inputs.</p><p>Most L3 cases allow at most 1% relative degradation in task performance; improvements are not penalized. L1 and L2 use relative output-error bounds calibrated with specified INT8 implementations. GPU models are not disclosed in the paper.</p></details>
-<details class="score-explainer gpu-comparison"><summary>Seed-Evolving on a second GPU</summary><p>Table 10 repeats the Seed-Evolving experiments on a second GPU model. Each setting measures speedup against reference implementations on that same GPU.</p><div class="table-scroll"><table><caption>Seed-Evolving scores on two GPU models</caption><thead><tr><th scope="col">Setting</th><th scope="col">L1</th><th scope="col">L2</th><th scope="col">L3</th><th scope="col">Overall</th><th scope="col">Pass rate</th></tr></thead><tbody><tr><th scope="row">Main experiments</th><td>3.92</td><td>2.69</td><td>1.54</td><td>2.53</td><td>78.3%</td></tr><tr><th scope="row">Second GPU model</th><td>4.62</td><td>3.78</td><td>2.39</td><td>3.47</td><td>78.3%</td></tr></tbody></table></div></details>
-</section>
-
-<section id="findings" class="section" aria-labelledby="findings-title">
-<div class="section-heading"><h2 id="findings-title">What the experiments reveal</h2></div>
-<p class="section-intro">Two observations from Seed-Evolving, beyond the leaderboard.</p>
-<div class="finding-grid">
-<article class="finding"><p class="finding-stat">78 <span>of 159 submissions</span></p><h3>Quality constraints change the optimization space</h3><p>Of the submissions that pass the default checks, 78 accelerate inference but fail strict checks when tested without modifying their implementations.</p><div class="fraction-track" role="img" aria-label="78 of 159 submissions, approximately 49 percent"><span style="width:49.06%"></span></div><p class="finding-note">Nearly half of the default-passing submissions.</p></article>
-<article class="finding"><h3>Access to numerical values is not enough</h3><div class="finding-bars" aria-label="Seed-Evolving overall KACoBench scores"><div><span>Full setting</span><b>2.53</b><i style="width:84.9%"></i></div><div><span>Blind setting</span><b>2.98</b><i style="width:100%"></i></div></div><p>With the same quality constraints, runs instructed not to inspect weight or activation values score higher overall. Helping agents use this information effectively remains an open question.</p></article>
-</div>
-<details class="score-explainer"><summary>How to interpret these observations</summary><p>The fixed-submission check uses the 159 Seed-Evolving submissions that passed final evaluation and submission review. Strict checks use allclose for floating-point L1/L2 outputs and no degradation for L3 task metrics, with exact checks for integer, boolean and output-fidelity cases.</p><p>The full and blind settings are separate optimization runs with the same environment and budget. Blind retains problem definitions, input shapes, computational structure and the default quality constraints. Each case has one optimization run per setting; these observations do not establish that numerical information is inherently unhelpful.</p></details>
-</section>
-<section id="tasks" class="section" aria-labelledby="tasks-title">
-<div class="section-heading"><h2 id="tasks-title">What is in the benchmark?</h2></div>
-<p class="section-intro">203 cases across 117 problems and 21 families, from local computations to full models.</p>
+<div id="tasks" class="benchmark-tasks"><p class="section-intro">203 cases across 117 problems and 21 families, from local computations to full models.</p>
 <div class="task-list">
 <article><div class="task-level"><span class="level-label l1">L1</span><h3>Local operations</h3><span>67 cases · 4 families</span></div><div><p>Dense and grouped matrix multiplication, indexed computation, convolution, and state recurrence.</p><small>Model-derived shapes; generated values with specified numerical or structural properties.</small></div></article>
 <article><div class="task-level"><span class="level-label l2">L2</span><h3>Modules</h3><span>92 cases · 7 families</span></div><div><p>Projected RoPE attention, routed expert mixtures, SwiGLU feed-forward networks, and decoder layers.</p><small>Weights, activations and state captured from actual model forward passes.</small></div></article>
 <article><div class="task-level"><span class="level-label l3">L3</span><h3>Models</h3><span>44 cases · 10 families</span></div><div><p>Qwen text summarization, Stable Diffusion image generation, Whisper speech recognition, and Prithvi weather forecasting.</p><small>30 model–task combinations; selected text workloads separate prefill, decode and joint execution.</small></div></article>
 </div>
+</div>
+</section>
+<section id="findings" class="section" aria-labelledby="findings-title">
+<div class="section-heading"><h2 id="findings-title">Findings</h2></div>
+<p class="section-intro">Two observations from Seed-Evolving, beyond the leaderboard.</p>
+<div class="finding-grid">
+<article class="finding"><div class="finding-copy"><h3>Quality constraints change the optimization space</h3><p>Of the submissions that pass the default checks, 78 accelerate inference but fail strict checks when tested without modifying their implementations.</p></div><div class="finding-evidence"><p class="finding-stat">78 <span>of 159 submissions</span></p><div class="fraction-track" role="img" aria-label="78 of 159 submissions, approximately 49 percent"><span style="width:49.06%"></span></div><p class="finding-note">Nearly half of the default-passing submissions.</p></div></article>
+<article class="finding"><div class="finding-copy"><h3>Access to numerical values is not enough</h3><p>With the same quality constraints, runs instructed not to inspect weight or activation values score higher overall. Helping agents use this information effectively remains an open question.</p></div><div class="finding-evidence"><p class="evidence-label">Seed-Evolving · overall score</p><div class="finding-bars" aria-label="Seed-Evolving overall KACoBench scores"><div><span>Full setting</span><b>2.53</b><i style="width:84.9%"></i></div><div><span>Blind setting</span><b>2.98</b><i style="width:100%"></i></div></div></div></article>
+</div>
+<details class="score-explainer"><summary>How to interpret these observations</summary><p>The fixed-submission check uses the 159 Seed-Evolving submissions that passed final evaluation and submission review. Strict checks use allclose for floating-point L1/L2 outputs and no degradation for L3 task metrics, with exact checks for integer, boolean and output-fidelity cases.</p><p>The full and blind settings are separate optimization runs with the same environment and budget. Blind retains problem definitions, input shapes, computational structure and the default quality constraints. Each case has one optimization run per setting; these observations do not establish that numerical information is inherently unhelpful.</p></details>
 </section>
 <section id="evaluation" class="section" aria-labelledby="evaluation-title">
-<div class="section-heading"><h2 id="evaluation-title">How evaluation works</h2></div>
+<div class="section-heading"><h2 id="evaluation-title">Evaluation</h2></div>
 <p class="section-intro">A shared protocol for developing, testing and reviewing each submission.</p>
 <div class="protocol-meta"><span><strong>2 hours</strong> per optimization run</span><span><strong>100 turns</strong> maximum</span><span><strong>30 timed calls</strong> after warm-up</span></div>
 <ol class="protocol-grid">
@@ -78,7 +75,6 @@
 </ol>
 <p class="protocol-note">Most L3 cases allow up to 1% relative task-performance degradation. L1/L2 bound output error using specified INT8 implementations. Overall scores use hierarchical geometric means; pass rates are reported separately.</p>
 </section>
-
 </main>
 <footer class="wrap"><span>KACoBench</span><span>Paper updated · December 2026 · Code forthcoming</span></footer>
 <script src="app.js"></script>

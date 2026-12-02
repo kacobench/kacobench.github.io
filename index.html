@@ -57,16 +57,20 @@
 </div>
 </section>
 <section id="evaluation" class="section" aria-labelledby="evaluation-title">
-<div class="section-heading"><h2 id="evaluation-title">Evaluation</h2></div>
+<div class="section-heading"><h2 id="evaluation-title">Harness &amp; Evaluation</h2></div>
+<p class="section-intro">Each case comes with a workspace containing the problem, submission interface, quality constraint and public inputs.</p>
+<figure class="paper-overview harness-overview"><a href="assets/kaco-harness.png" target="_blank" rel="noopener" aria-label="View the full-size KACo harness workflow"><img src="assets/kaco-harness.png" width="2450" height="431" alt="The workspace feeds an agent and self-check feedback loop on public inputs. The highest-scoring passing version is evaluated on evaluation inputs and reviewed for cheating to produce quality, speedup and score."></a><figcaption>Click the workflow to enlarge.</figcaption></figure>
 <div class="protocol-meta"><span><strong>2 hours</strong> per optimization run</span><span><strong>100 turns</strong> maximum</span><span><strong>30 timed calls</strong> after warm-up</span></div>
 <details class="score-explainer"><summary>What quality loss is allowed?</summary><p>Most L3 cases allow at most 1% relative degradation in task performance; improvements are not penalized. L1 and L2 use relative output-error bounds calibrated with specified INT8 implementations.</p></details>
-<details class="score-explainer protocol-details"><summary>How are submissions evaluated?</summary>
 <ol class="protocol-grid">
-<li><h3>Optimize & self-check</h3><p>Iterate on public inputs using runtime and quality feedback.</p></li>
-<li><h3>Evaluate quality & speed</h3><p>Test the best self-check-passing version against the reference on evaluation inputs and the same hardware.</p></li>
-<li><h3>Review the submission</h3><p>A separate agent reviews the submission for evidence of cheating.</p></li>
+<li><h3>Optimize & self-check</h3><p>Inspect inputs, revise the implementation and use self-check feedback on execution, runtime and quality.</p></li>
+<li><h3>Evaluate quality & speed</h3><p>Evaluate the highest-scoring self-check-passing version on evaluation inputs against the reference on the same hardware.</p></li>
+<li><h3>Review the submission</h3><p>A separate agent reviews the code for evidence of cheating; confirmed violations update the case score.</p></li>
 </ol>
-</details>
+</section>
+<section id="citation" class="section" aria-labelledby="citation-title">
+<div class="section-heading"><h2 id="citation-title">Citation</h2></div>
+<div class="citation-placeholder" aria-label="Citation placeholder, content forthcoming"></div>
 </section>
 </main>
 <footer class="wrap"><span>KACoBench</span><span>Paper updated · December 2026 · Code forthcoming</span></footer>

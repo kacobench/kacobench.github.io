@@ -9,7 +9,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><a class="brand" href="#top"><span class="brand-mark">K</span>KACoBench</a><nav aria-label="Page sections"><a href="#results">Results</a><a href="#overview">Benchmark</a><a href="#findings">Findings</a><a href="#evaluation">Evaluation</a></nav></header>
+<header><a class="brand" href="#top"><span class="brand-mark">K</span>KACoBench</a><nav aria-label="Page sections"><a href="#results">Results</a><a href="#overview">Benchmark</a><a href="#evaluation">Evaluation</a></nav></header>
 <main id="main" class="wrap">
 <section class="hero" id="top">
 <div class="hero-content">
@@ -42,6 +42,11 @@
 <figcaption>Click the figure to enlarge.</figcaption>
 </figure>
 </div>
+<div class="feature-grid" aria-label="What makes KACoBench different">
+<article><h3>Joint optimization</h3><p>Rewrite algorithms and optimize the GPU kernels that implement them.</p></article>
+<article><h3>Input-aware optimization</h3><p>Use weights, activations and computational structure to find optimization opportunities.</p></article>
+<article><h3>Explicit quality budgets</h3><p>Trade numerical precision for speed within task-performance or output-error bounds.</p></article>
+</div>
 <div id="tasks" class="benchmark-tasks"><p class="section-intro"><strong>203 cases · 117 problems · 21 families</strong></p>
 <div class="task-coverage" aria-label="Benchmark levels">
 <div><span class="level-label l1">L1</span><div class="task-description"><strong>Local operations</strong><p>Matmul · Convolution · State recurrence</p></div><span>67 cases · 4 families</span></div>
@@ -50,15 +55,6 @@
 </div>
 <details class="score-explainer"><summary>What inputs do agents receive?</summary><p>L1 covers matrix multiplication, indexed computation, convolution and state recurrence, using model-derived shapes and generated values with specified properties. L2 covers attention, expert mixtures, SwiGLU networks and decoder layers, using weights, activations and state captured from model forward passes.</p><p>L3 spans 30 model–task combinations across text summarization, image generation, speech recognition and weather forecasting, including Qwen, Stable Diffusion, Whisper and Prithvi. Selected text workloads separate prefill, decode and joint execution.</p></details>
 </div>
-</section>
-<section id="findings" class="section" aria-labelledby="findings-title">
-<div class="section-heading"><h2 id="findings-title">Findings</h2></div>
-<p class="section-intro">Two findings from Seed-Evolving.</p>
-<div class="finding-grid">
-<article class="finding"><div class="finding-copy"><h3>Quality tolerance enables more speedups</h3><p>Nearly half of valid submissions accelerate inference but fail stricter quality checks.</p></div><div class="finding-evidence"><p class="finding-stat">78 <span>/ 159</span></p><p class="evidence-label">valid submissions</p></div></article>
-<article class="finding"><div class="finding-copy"><h3>Numerical access does not guarantee higher scores</h3><p>Runs without access to weight or activation values score higher in this comparison.</p></div><div class="finding-evidence"><div class="score-comparison" aria-label="Overall scores: 2.53 with numerical access versus 2.98 without numerical access"><div><strong>2.53</strong><span>With numerical access</span></div><span class="versus">vs</span><div><strong>2.98</strong><span>Without numerical access</span></div></div></div></article>
-</div>
-<details class="score-explainer"><summary>How were these findings tested?</summary><p>The fixed-submission check uses the 159 Seed-Evolving submissions that passed final evaluation and submission review. Implementations are re-tested without modification. Strict checks use allclose for floating-point L1/L2 outputs and no degradation for L3 task metrics, with exact checks for integer, boolean and output-fidelity cases.</p><p>The full and blind settings are separate optimization runs with the same quality constraints, environment and budget. Blind runs are instructed not to inspect weight or activation values. Blind retains problem definitions, input shapes, computational structure and the default quality constraints. Each case has one optimization run per setting; these observations do not establish that numerical information is inherently unhelpful.</p></details>
 </section>
 <section id="evaluation" class="section" aria-labelledby="evaluation-title">
 <div class="section-heading"><h2 id="evaluation-title">Evaluation</h2></div>

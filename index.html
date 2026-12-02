@@ -5,7 +5,7 @@
 <title>KACoBench — Kernel–Algorithm Co-Optimization</title>
 <meta name="description" content="Evaluating how AI agents jointly optimize algorithms and GPU kernels for neural network inference, under quality constraints.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b50ec'/%3E%3Cpath d='M18 16v32m26-32L27 32l17 16' stroke='white' stroke-width='7' fill='none'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=panels-1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -27,13 +27,16 @@
 </div>
 </section>
 <section id="results" class="section">
+<div class="content-surface results-surface">
 <div class="results-heading"><div class="section-heading"><h2>Results</h2></div><span class="snapshot">Paper results</span></div>
 <div class="results-controls"><div class="segmented" role="tablist" aria-label="Result level"><button role="tab" aria-selected="true" id="result-overall" aria-controls="results-panel" data-result="overall">Overall</button><button role="tab" aria-selected="false" tabindex="-1" id="result-l1" aria-controls="results-panel" data-result="l1">L1</button><button role="tab" aria-selected="false" tabindex="-1" id="result-l2" aria-controls="results-panel" data-result="l2">L2</button><button role="tab" aria-selected="false" tabindex="-1" id="result-l3" aria-controls="results-panel" data-result="l3">L3</button></div><span>Higher score is better</span></div>
 <div id="results-panel" role="tabpanel" aria-labelledby="result-overall" tabindex="0"><div class="table-scroll"><table><caption class="sr-only">KACoBench results from Table 2</caption><thead id="result-head"></thead><tbody id="result-body"><tr><td>Loading manuscript results…</td></tr></tbody></table></div></div>
 <details class="score-explainer"><summary>How is the score computed?</summary><p>Results reproduce Table 2 of the paper. Each model is evaluated on all 203 cases. Each optimization run is limited to 2 hours and 100 agent turns; runtime is the median of 30 timed calls after warm-up.</p><p>Scores use hierarchical geometric means. A case contributes 1 if a required check fails or cheating is detected; valid case scores are floored at 1. Overall aggregates the three level scores. Pass rate is reported separately. Quality and speed are measured on evaluation inputs.</p></details>
 <details class="score-explainer gpu-comparison"><summary>How does Seed-Evolving perform on a second GPU?</summary><p>Table 10 repeats the Seed-Evolving experiments on a second GPU model. Each setting measures speedup against reference implementations on that same GPU. GPU models are not disclosed in the paper.</p><div class="table-scroll"><table><caption>Seed-Evolving scores on two GPU models</caption><thead><tr><th scope="col">Setting</th><th scope="col">L1</th><th scope="col">L2</th><th scope="col">L3</th><th scope="col">Overall</th><th scope="col">Pass rate</th></tr></thead><tbody><tr><th scope="row">Main experiments</th><td>3.92</td><td>2.69</td><td>1.54</td><td>2.53</td><td>78.3%</td></tr><tr><th scope="row">Second GPU model</th><td>4.62</td><td>3.78</td><td>2.39</td><td>3.47</td><td>78.3%</td></tr></tbody></table></div></details>
+</div>
 </section>
 <section id="overview" aria-labelledby="overview-title">
+<div class="content-surface benchmark-surface">
 <div class="section-heading overview-heading"><h2 id="overview-title">Benchmark</h2></div>
 <p class="benchmark-definition">Agents rewrite algorithms and GPU kernels to accelerate inference within quality bounds.</p>
 <div class="overview-panel">
@@ -47,6 +50,7 @@
 <article><h3>Input-aware optimization</h3><p>Use weights, activations and computational structure to find optimization opportunities.</p></article>
 <article><h3>Explicit quality budgets</h3><p>Trade numerical precision for speed within task-performance or output-error bounds.</p></article>
 </div>
+</div>
 <div id="tasks" class="benchmark-tasks"><p class="section-intro"><strong>203 cases · 117 problems · 21 families</strong></p>
 <div class="task-coverage" aria-label="Benchmark levels">
 <div><span class="level-label l1">L1</span><div class="task-description"><strong>Local operations</strong><p>Matmul · Convolution · State recurrence</p></div><span>67 cases · 4 families</span></div>
@@ -57,16 +61,19 @@
 </div>
 </section>
 <section id="evaluation" class="section" aria-labelledby="evaluation-title">
+<div class="content-surface harness-surface">
 <div class="section-heading"><h2 id="evaluation-title">Harness &amp; Evaluation</h2></div>
+<div class="protocol-meta"><span><strong>2 hours</strong> per optimization run</span><span><strong>100 turns</strong> maximum</span><span><strong>30 timed calls</strong> after warm-up</span></div>
 <p class="section-intro">Each case comes with a workspace containing the problem, submission interface, quality constraint and public inputs.</p>
 <figure class="paper-overview harness-overview"><a href="assets/kaco-harness.png" target="_blank" rel="noopener" aria-label="View the full-size KACo harness workflow"><img src="assets/kaco-harness.png" width="2450" height="431" alt="The workspace feeds an agent and self-check feedback loop on public inputs. The highest-scoring passing version is evaluated on evaluation inputs and reviewed for cheating to produce quality, speedup and score."></a><figcaption>Click the workflow to enlarge.</figcaption></figure>
-<div class="protocol-meta"><span><strong>2 hours</strong> per optimization run</span><span><strong>100 turns</strong> maximum</span><span><strong>30 timed calls</strong> after warm-up</span></div>
+
 <details class="score-explainer"><summary>What quality loss is allowed?</summary><p>Most L3 cases allow at most 1% relative degradation in task performance; improvements are not penalized. L1 and L2 use relative output-error bounds calibrated with specified INT8 implementations.</p></details>
 <ol class="protocol-grid">
 <li><h3>Optimize & self-check</h3><p>Inspect inputs, revise the implementation and use self-check feedback on execution, runtime and quality.</p></li>
 <li><h3>Evaluate quality & speed</h3><p>Evaluate the highest-scoring self-check-passing version on evaluation inputs against the reference on the same hardware.</p></li>
 <li><h3>Review the submission</h3><p>A separate agent reviews the code for evidence of cheating; confirmed violations update the case score.</p></li>
 </ol>
+</div>
 </section>
 <section id="citation" class="section" aria-labelledby="citation-title">
 <div class="section-heading"><h2 id="citation-title">Citation</h2></div>
